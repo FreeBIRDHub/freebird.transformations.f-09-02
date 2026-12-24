@@ -1,0 +1,517 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_09.02,,GEN,FREEBIRD,R_F_09.02,R_F_09.02,"Generating F_09.02 - Loan commitments, financial guarantees and other commitments received","Update TableCube
+set
+INSTRMNT_TYP_PRDCT = INSTRMNT_TYP_PRDCT,
+INSTTTNL_SCTR = INSTTTNL_SCTR,
+GRNT_MXMM_AMNT_CNSDRD = GRNT_MXMM_AMNT_CNSDRD,
+NMNL_AMNT = NMNL_AMNT;",,2026-03-01,9999-12-31
+R_F_09.02_ALL,,GEN,FREEBIRD,R_F_09.02_ALL,R_F_09.02_ALL,"Generating common rules for F_09.02 - Loan commitments, financial guarantees and other commitments received","Select *
+where
+FNRP_RPRTNG_SCHM in (FNRP_RPRTNG_SCHM_1, FNRP_RPRTNG_SCHM_2, FNRP_RPRTNG_SCHM_3);",,2026-03-01,9999-12-31
+R_F_09.02_C0010,,GEN,FREEBIRD,R_F_09.02_C0010,R_F_09.02_C0010,Generating F_09.02 - Maximum amount of the guarantee that can be considered,"Update DataPointCube
+set
+GRNT_MXMM_AMNT_CNSDRD = PRTCTN_ALLCTD_VL 
+where
+PRTCTN_ALLCTD_VL > 0;",,2026-03-01,9999-12-31
+R_F_09.02_C0020,,GEN,FREEBIRD,R_F_09.02_C0020,R_F_09.02_C0020,Generating F_09.02 - Nominal amount,"Update DataPointCube
+set
+NMNL_AMNT =NMNL_AMNT
+where
+NMNL_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_09.02_R0010,,GEN,FREEBIRD,R_F_09.02_R0010,R_F_09.02_R0010,Generating F_09.02 - Loan commitments received,"SUM(R0020, R0030, R0040, R0050, R0060, R0070)",,2026-03-01,9999-12-31
+R_F_09.02_R0020,,GEN,FREEBIRD,R_F_09.02_R0020,R_F_09.02_R0020,Generating F_09.02 - Loan commitments received: Central banks,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_950
+INSTTTNL_SCTR = INSTTTNL_SCTR_S121
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_10 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S121;",,2026-03-01,9999-12-31
+R_F_09.02_R0030,,GEN,FREEBIRD,R_F_09.02_R0030,R_F_09.02_R0030,Generating F_09.02 - Loan commitments received: General governments,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_950
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S13_IO
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_10 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and  INSTTTNL_SCTR in (INSTTTNL_SCTR_S1311, INSTTTNL_SCTR_S1312, INSTTTNL_SCTR_S1313, INSTTTNL_SCTR_S1314, INSTTTNL_SCTR_IO);",,2026-03-01,9999-12-31
+R_F_09.02_R0040,,GEN,FREEBIRD,R_F_09.02_R0040,R_F_09.02_R0040,Generating F_09.02 - Loan commitments received: Credit institutions,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_950
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S122_A
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_10 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and (INSTTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2)
+or MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1);",,2026-03-01,9999-12-31
+R_F_09.02_R0050,,GEN,FREEBIRD,R_F_09.02_R0050,R_F_09.02_R0050,Generating F_09.02 - Loan commitments received: Other financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_950
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S12
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_10 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2);",,2026-03-01,9999-12-31
+R_F_09.02_R0060,,GEN,FREEBIRD,R_F_09.02_R0060,R_F_09.02_R0060,Generating F_09.02 - Loan commitments received: Non-financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_950
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_10 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11;",,2026-03-01,9999-12-31
+R_F_09.02_R0070,,GEN,FREEBIRD,R_F_09.02_R0070,R_F_09.02_R0070,Generating F_09.02 - Loan commitments received: Households,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_950
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_10 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15)",,2026-03-01,9999-12-31
+R_F_09.02_R0080,,GEN,FREEBIRD,R_F_09.02_R0080,R_F_09.02_R0080,Generating F_09.02 - Financial guarantees received,"SUM(R0090, R0100, R0110, R0120, R0130, R0140)",,2026-03-01,9999-12-31
+R_F_09.02_R0090,,GEN,FREEBIRD,R_F_09.02_R0090,R_F_09.02_R0090,Generating F_09.02 - Financial guarantees received: Central banks,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_960
+INSTTTNL_SCTR = INSTTTNL_SCTR_S121
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_24
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S121;",,2026-03-01,9999-12-31
+R_F_09.02_R0100,,GEN,FREEBIRD,R_F_09.02_R0100,R_F_09.02_R0100,Generating F_09.02 - Financial guarantees received: General governments,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_960
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S13_IO
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_24
+and  INSTTTNL_SCTR in (INSTTTNL_SCTR_S1311, INSTTTNL_SCTR_S1312, INSTTTNL_SCTR_S1313, INSTTTNL_SCTR_S1314, INSTTTNL_SCTR_IO);",,2026-03-01,9999-12-31
+R_F_09.02_R0110,,GEN,FREEBIRD,R_F_09.02_R0110,R_F_09.02_R0110,Generating F_09.02 - Financial guarantees received: Credit institutions,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_960
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S122_A
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_24
+and (INSTTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2)
+or MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1);",,2026-03-01,9999-12-31
+R_F_09.02_R0120,,GEN,FREEBIRD,R_F_09.02_R0120,R_F_09.02_R0120,Generating F_09.02 - Financial guarantees received: Other financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_960
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S12
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_24
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2);",,2026-03-01,9999-12-31
+R_F_09.02_R0130,,GEN,FREEBIRD,R_F_09.02_R0130,R_F_09.02_R0130,Generating F_09.02 - Financial guarantees received: Non-financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_960
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_24
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11;",,2026-03-01,9999-12-31
+R_F_09.02_R0140,,GEN,FREEBIRD,R_F_09.02_R0140,R_F_09.02_R0140,Generating F_09.02 - Financial guarantees received: Households,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_960
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A
+where
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_13, TYP_INSTRMNT_14, TYP_INSTRMNT_6, TYP_INSTRMNT_7, TYP_INSTRMNT_9)
+or
+(
+INSTRMNT_TYP_PRDCT in (TYP_INSTRMNT_5, TYP_INSTRMNT_8, TYP_INSTRMNT_10)
+and TYP_RSK = TYP_RSK_4
+)
+)
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_24
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15);",,2026-03-01,9999-12-31
+R_F_09.02_R0150,,GEN,FREEBIRD,R_F_09.02_R0150,R_F_09.02_R0150,Generating F_09.02 - Other Commitments Received,"SUM(R0160, R0170, R0180, R0190, R0200, R0210)",,2026-03-01,9999-12-31
+R_F_09.02_R0160,,GEN,FREEBIRD,R_F_09.02_R0160,R_F_09.02_R0160,Generating F_09.02 - Other Commitments Received: Central banks,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_970
+INSTTTNL_SCTR = INSTTTNL_SCTR_S121
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_11 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and INSTTTNL_SCTR = INSTTTNL_SCTR_S121;",,2026-03-01,9999-12-31
+R_F_09.02_R0170,,GEN,FREEBIRD,R_F_09.02_R0170,R_F_09.02_R0170,Generating F_09.02 - Other Commitments Received: General governments,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_970
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S13_IO
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_11 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and  INSTTTNL_SCTR in (INSTTTNL_SCTR_S1311, INSTTTNL_SCTR_S1312, INSTTTNL_SCTR_S1313, INSTTTNL_SCTR_S1314, INSTTTNL_SCTR_IO);",,2026-03-01,9999-12-31
+R_F_09.02_R0180,,GEN,FREEBIRD,R_F_09.02_R0180,R_F_09.02_R0180,Generating F_09.02 - Other Commitments Received: Credit institutions,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_970
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S122_A
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_11 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and (INSTTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2)
+or MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1);",,2026-03-01,9999-12-31
+R_F_09.02_R0190,,GEN,FREEBIRD,R_F_09.02_R0190,R_F_09.02_R0190,Generating F_09.02 - Other Commitments Received: Other financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_970
+INSTTTNL_SCTR  = INSTTTNL_SCTR_S12
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_11 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2);",,2026-03-01,9999-12-31
+R_F_09.02_R0200,,GEN,FREEBIRD,R_F_09.02_R0200,R_F_09.02_R0200,Generating F_09.02 - Other Commitments Received: Non-financial corporations,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_970
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_11 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+INSTTTNL_SCTR = INSTTTNL_SCTR_S11;",,2026-03-01,9999-12-31
+R_F_09.02_R0210,,GEN,FREEBIRD,R_F_09.02_R0210,R_F_09.02_R0210,Generating F_09.02 - Other Commitments Received: Households,"Update DataPointCube
+set
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_970
+INSTTTNL_SCTR = INSTTTNL_SCTR_S1_A
+where
+INSTRMNT_TYP_PRDCT =  TYP_INSTRMNT_1011
+and TYP_CMMTMNT = TYP_CMMTMNT_11 
+and INSTRMNT_RL_TYP = ABSTRCT_INSTRMNT_RL_TYP_6
+and ENTTY_RL_TYP = ENTTY_RL_TYP_17
+and INSTTTNL_SCTR in (INSTTTNL_SCTR_S14_A, INSTTTNL_SCTR_S14_B, INSTTTNL_SCTR_S15);",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_950_INSTRMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_950_INSTRMNT slice in report F 09.02,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_950_INSTRMNT slice in report F 09.02,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_950_INSTRMNT__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_950_INSTRMNT slice in report F 09.02,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_950_INSTRMNT slice in report F 09.02,"	@lineage(dependencies={""INSTRMNT.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.INSTRMNT.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_950_INSTRMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_950_INSTRMNT slice in report F 09.02,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_950_INSTRMNT slice in report F 09.02,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 09.02,PRTCTN_ALLCTD_VL,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 09.02,"	@lineage(dependencies={""FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def PRTCTN_ALLCTD_VL(self):
+		return self.FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 09.02,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT slice in report F 09.02,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 09.02,PRTCTN_ALLCTD_VL,Populate Protection allocated value (PRTCTN_ALLCTD_VL) for the TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 09.02,"	@lineage(dependencies={""INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def PRTCTN_ALLCTD_VL(self):
+		return self.INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 09.02,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 09.02,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 09.02,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT slice in report F 09.02,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_970_INSTRMNT__INSTRMNT_TYP_PRDCT,,GEN,FREEBIRD,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_970_INSTRMNT slice in report F 09.02,INSTRMNT_TYP_PRDCT,Populate Instrument type by product (INSTRMNT_TYP_PRDCT) for the TYP_INSTRMNT_970_INSTRMNT slice in report F 09.02,"	@lineage(dependencies={""INSTRMNT.INSTRMNT_TYP_PRDCT""})
+	def INSTRMNT_TYP_PRDCT(self):
+		return self.INSTRMNT.INSTRMNT_TYP_PRDCT
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_970_INSTRMNT__NMNL_AMNT,,GEN,FREEBIRD,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_970_INSTRMNT slice in report F 09.02,NMNL_AMNT,Populate Nominal amount (NMNL_AMNT) for the TYP_INSTRMNT_970_INSTRMNT slice in report F 09.02,"	@lineage(dependencies={""INSTRMNT.NMNL_AMNT""})
+	def NMNL_AMNT(self):
+		return self.INSTRMNT.NMNL_AMNT
+",,,
+BIRD_EX_VALUE__F_09.02_OL__TYP_INSTRMNT_970_INSTRMNT__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_970_INSTRMNT slice in report F 09.02,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the TYP_INSTRMNT_970_INSTRMNT slice in report F 09.02,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0010_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0010, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0010, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_950_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0020_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0020, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0020, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_950_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0030_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0030, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0030, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_950_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0040_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0040, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0040, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_950_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0050_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0050, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0050, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_950_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0060_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0060, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0060, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_950_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0070_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0070, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0070, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_950_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0080_C0010_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0080, column 0010 (F 09.02)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0080, column 0010 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0090_C0010_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0090, column 0010 (F 09.02)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0090, column 0010 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0100_C0010_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0100, column 0010 (F 09.02)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0100, column 0010 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0110_C0010_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0110, column 0010 (F 09.02)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0110, column 0010 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0120_C0010_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0120, column 0010 (F 09.02)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0120, column 0010 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0130_C0010_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0130, column 0010 (F 09.02)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0130, column 0010 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0140_C0010_OL__PRTCTN_ALLCTD_VL,,GEN,FREEBIRD,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0140, column 0010 (F 09.02)",metric_value,"Aggregate Protection allocated value (PRTCTN_ALLCTD_VL) for datapoint row 0140, column 0010 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_960_FNNCL_GRNT_INSTRMNT_DBT_SCRT_DBT_SCRTY_ASSGNMNT.PRTCTN_ALLCTD_VL"", ""TYP_INSTRMNT_960_INSTRMNT_CLLTRL_INSTRMNT_ASSGNMNT.PRTCTN_ALLCTD_VL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.PRTCTN_ALLCTD_VL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0150_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0150, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0150, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_970_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0160_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0160, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0160, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_970_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0170_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0170, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0170, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_970_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0180_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0180, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0180, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_970_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0190_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0190, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0190, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_970_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0200_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0200, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0200, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_970_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_09.02_R0210_C0020_OL__NMNL_AMNT,,GEN,FREEBIRD,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0210, column 0020 (F 09.02)",metric_value,"Aggregate Nominal amount (NMNL_AMNT) for datapoint row 0210, column 0020 (F 09.02)","	@lineage(dependencies={""TYP_INSTRMNT_970_INSTRMNT.NMNL_AMNT""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_09_02_OLs:
+			value = item.NMNL_AMNT()
+			if value is not None:
+				total += value
+		return total
+",,,
